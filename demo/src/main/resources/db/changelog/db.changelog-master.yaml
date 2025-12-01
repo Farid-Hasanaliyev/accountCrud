@@ -1,0 +1,74 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-schema
+      author: farid
+      changes:
+        - sql:
+            sql: CREATE SCHEMA IF NOT EXISTS account_crud;
+
+  - changeSet:
+      id: 2-create-accounts-table
+      author: farid
+      changes:
+        - createTable:
+            schemaName: account_crud
+            tableName: accounts
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: account_number
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: owner_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+              - column:
+                  name: balance
+                  type: NUMERIC(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: deleted
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+
+#  - changeSet:
+#      id: 3-add-phone-number-column
+#      author: farid
+#      changes:
+#        - addColumn:
+#            schemaName: account_crud
+#            tableName: accounts
+#            columns:
+#              - column:
+#                  name: phone_number
+#                  type: VARCHAR(50)
+#                  constraints:
+#                    nullable: false
